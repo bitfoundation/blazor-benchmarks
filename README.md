@@ -41,7 +41,7 @@ The [Measure](.github/workflows/measure.yml) workflow does this for every sample
 
 If a page with 5 components takes up 1.9MB, it doesn't mean a fully built website will scale linearly to 5MB!
 For instance, the https://bitplatform.dev website, which includes over 40 pages, numerous components, and both dark and light themes,
-downloads 3.0MB on a first visit, its service worker's downloads included. While the runtime and libraries contribute to the initial download size, adding more pages to the project doesn’t significantly increase the overall web app size.
+downloads 3.1MB on a first visit, its service worker's downloads included. While the runtime and libraries contribute to the initial download size, adding more pages to the project doesn’t significantly increase the overall web app size.
 
 ---
 
