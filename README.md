@@ -3,7 +3,7 @@
 
 # Blazor UI Libraries: A Comparative Analysis
 
-With numerous BlazorUI libraries available, developers often struggle to choose the right one.
+With numerous Blazor UI libraries available, developers often struggle to choose the right one.
 
 One crucial factor in this decision is file size. A smaller file size not only reduces the initial download time but also speeds up the initialization process every time the app starts.
 
@@ -11,26 +11,34 @@ This is particularly important for low- and mid-end mobile devices, where limite
 
 The table below provides an overview of the file sizes of various popular Blazor UI libraries:
 
-| Library                                                         | File Size | Diff     |
-|-----------------------------------------------------------------|-----------|----------|
-| **Blazor only**                                                 | 1.5 MB    | N/A	     |
-| [**bit BlazorUI**](https://blazorui.bitplatform.dev/)			  | 1.7 MB    | +0.2 MB  |
-| [**MudBlazor**](https://mudblazor.com/)                         | 2.0 MB    | +0.5 MB  |
-| [**Microsoft FluentUI**](https://fluentui-blazor.net/)          | 2.0 MB    | +0.5 MB  |
-| [**SimpleUI**](https://github.com/Sysinfocus/simple-ui)	      | 2.1 MB    | +0.6 MB  |
-| [**MatBlazor**](https://matblazor.com/)						  | 2.1 MB    | +0.6 MB  |
-| [**Blazorise**](https://blazorise.com/)                         | 3.1 MB    | +1.6 MB  |
-| [**Ant Design**](https://antblazor.com/)                        | 3.6 MB    | +2.1 MB  |
-| [**Syncfusion**](https://syncfusion.com/blazor-components/)	  | 4.3 MB    | +2.8 MB  |
-| [**Telerik**](https://telerik.com/blazor-ui/)					  | 7.7 MB    | +6.2 MB  |
-| [**Radzen**](https://blazor.radzen.com/)                        | 9.1 MB    | +7.6 MB  |
-| [**DevExpress**](https://devexpress.com/blazor/)				  | 13.5 MB   | +12.0 MB |
+| Library                                                     | Version | File Size | Diff     |
+|-------------------------------------------------------------|---------|-----------|----------|
+| **Blazor only**                                             | 11.0.1  | 1.7 MB    | N/A      |
+| [**bit BlazorUI**](https://blazorui.bitplatform.dev/) ¹     | 11.1.0  | 1.9 MB    | +0.2 MB  |
+| [**LumexUI**](https://lumexui.org/)                         | 2.4.0   | 2.2 MB    | +0.5 MB  |
+| [**Microsoft FluentUI**](https://fluentui-blazor.net/)      | 5.1.0   | 2.3 MB    | +0.5 MB  |
+| [**MudBlazor**](https://mudblazor.com/)                     | 9.16.0  | 2.3 MB    | +0.6 MB  |
+| [**MatBlazor**](https://matblazor.com/)                     | 2.10.0  | 2.3 MB    | +0.6 MB  |
+| [**SimpleUI**](https://github.com/Sysinfocus/simple-ui)     | 0.0.3.5 | 2.4 MB    | +0.6 MB  |
+| [**Radzen**](https://blazor.radzen.com/)                    | 13.8.1  | 3.6 MB    | +1.9 MB  |
+| [**Blazorise**](https://blazorise.com/)                     | 2.4.5   | 3.7 MB    | +1.9 MB  |
+| [**Ant Design**](https://antblazor.com/) ²                  | 1.6.2   | 4.0 MB    | +2.3 MB  |
+| [**Syncfusion**](https://syncfusion.com/blazor-components/) | 36.1.28 | 5.4 MB    | +3.7 MB  |
+| [**Telerik**](https://telerik.com/blazor-ui/)               | 16.1.0  | 9.6 MB    | +7.9 MB  |
+| [**DevExpress**](https://devexpress.com/blazor/)            | 26.2.3  | 12.3 MB   | +10.6 MB |
 
 The comparison above is based on the WASM, JS, and CSS files required to utilize **5 components** from each of the mentioned libraries.
 
+Each sample is published in Release with .NET 11 and opened in Chrome with the cache off, and its size is what Chrome downloads, compressed, as the Network tab of its DevTools shows it.
+The [Measure](.github/workflows/measure.yml) workflow does this for every sample on each pull request, checks that the page responds to a click, and lists every file each sample downloads in its run summary. Measured in December 2026.
+
+¹ The bit BlazorUI sample turns on what bit offers for size: it publishes only the CSS and JS of the components it uses, loads its scripts when a component first needs them, and runs [Bit.Minifier](https://www.nuget.org/packages/Bit.Minifier), which also shrinks the .NET assemblies the app downloads.
+
+² Ant Design 1.6.2 is built for .NET 10, and its `Input` throws a `TypeLoadException` on .NET 11. Its size counts everything it downloads.
+
 ---
 
-If a page with 5 components takes up 1.7MB, it doesn't mean a fully built website will scale linearly to 5MB!
+If a page with 5 components takes up 1.9MB, it doesn't mean a fully built website will scale linearly to 5MB!
 For instance, the https://bitplatform.dev website, which includes over 40 pages, numerous components, and both dark and light themes,
 is only 2.5MB. While the runtime and libraries contribute to the initial download size, adding more pages to the project doesn’t significantly increase the overall web app size.
 
