@@ -32,6 +32,10 @@ jobs:
           - Telerik.UI.Blazor
           - Radzen.Blazor
           - DevExpress.Blazor
+        include:
+          - sample: Pure.Blazor.Minified
+            project: Pure.Blazor
+            minify: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -50,13 +54,17 @@ jobs:
           npm install --no-save tailwindcss@4 @tailwindcss/cli@4
           npx @tailwindcss/cli -i Styles/app.css -o wwwroot/css/app.css --minify
 
+      - name: Add Bit.Minifier
+        if: matrix.minify
+        run: dotnet add ${{ matrix.project }}.Benchmark/Client package Bit.Minifier --version 11.1.0
+
       - name: Publish
-        run: dotnet publish ${{ matrix.sample }}.Benchmark/Server -c Release -o publish
+        run: dotnet publish ${{ matrix.project || matrix.sample }}.Benchmark/Server -c Release -o publish ${{ matrix.minify && '-p:BitMinifyAggressive=true' || '' }}
 
       - name: Measure
         run: |
           dotnet dev-certs https
-          (cd publish && dotnet ${{ matrix.sample }}.Benchmark.Server.dll --urls https://localhost:5001 &)
+          (cd publish && dotnet ${{ matrix.project || matrix.sample }}.Benchmark.Server.dll --urls https://localhost:5001 &)
           curl -ksf --retry 30 --retry-delay 1 --retry-all-errors -o /dev/null https://localhost:5001
           npm install --no-save playwright-core@1
           node .github/scripts/measure.mjs https://localhost:5001 ${{ matrix.sample }}
@@ -67,8 +75,25 @@ jobs:
           name: ${{ matrix.sample }}
           path: results/
 
+  site:
+    name: bitplatform.dev
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Measure
+        run: |
+          npm install --no-save playwright-core@1
+          node .github/scripts/measure.mjs https://bitplatform.dev bitplatform.dev --site
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bitplatform.dev
+          path: results/
+
   report:
-    needs: measure
+    needs: [measure, site]
     if: always()
     runs-on: ubuntu-latest
     steps:
