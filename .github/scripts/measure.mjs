@@ -36,13 +36,23 @@ try {
 await page.waitForLoadState('networkidle');
 await page.waitForTimeout(5_000);
 await page.screenshot({ path: `results/${name}.png`, fullPage: true });
-await browser.close();
 
 files.sort((a, b) => b.bytes - a.bytes);
 const bytes = files.reduce((sum, file) => sum + file.bytes, 0);
-await writeFile(`results/${name}.json`, JSON.stringify({ name, rendered, bytes, files, errors }, null, 2));
 
-console.log(`${name}: ${(bytes / 1e6).toFixed(2)} MB in ${files.length} files${rendered ? '' : ', the page did not render'}`);
+let interactive = false;
+if (rendered) {
+    try {
+        await page.getByText('Counter: 0').first().click({ timeout: 10_000 });
+        await page.getByText('Counter: 1').first().waitFor({ timeout: 10_000 });
+        interactive = true;
+    } catch { }
+}
+await browser.close();
+
+await writeFile(`results/${name}.json`, JSON.stringify({ name, rendered, interactive, bytes, files, errors }, null, 2));
+
+console.log(`${name}: ${(bytes / 1e6).toFixed(2)} MB in ${files.length} files${rendered ? '' : ', the page did not render'}${!rendered || interactive ? '' : ', its counter did not respond'}`);
 for (const file of files) console.log(`${String(file.bytes).padStart(10)}  ${file.encoding.padEnd(4)}  ${file.url}`);
 for (const error of errors) console.log(`error: ${error}`);
-if (!rendered) process.exitCode = 1;
+if (!interactive) process.exitCode = 1;

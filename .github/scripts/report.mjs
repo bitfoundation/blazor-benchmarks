@@ -15,7 +15,7 @@ const diff = bytes => `${bytes < 0 ? '-' : '+'}${mb(Math.abs(bytes))}`;
 console.log('| Sample | Transferred | Diff |');
 console.log('|---|---:|---:|');
 for (const result of results)
-    console.log(`| ${result.name}${result.rendered ? '' : ' (did not render)'} | ${mb(result.bytes)} | ${!baseline || result === baseline ? 'N/A' : diff(result.bytes - baseline.bytes)} |`);
+    console.log(`| ${result.name}${!result.rendered ? ' (did not render)' : result.interactive ? '' : ' (counter did not respond)'} | ${mb(result.bytes)} | ${!baseline || result === baseline ? 'N/A' : diff(result.bytes - baseline.bytes)} |`);
 
 for (const result of results) {
     console.log(`\n<details><summary>${result.name}: ${result.files.length} files</summary>\n`);
