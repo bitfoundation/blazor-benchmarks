@@ -1,8 +1,8 @@
 ﻿@inherits LayoutComponentBase
-@inject Initialization init
+@inject Initialization initialization
 
 
-<div @onclick="init.HandleMainLayoutClickEvent">
+<div @onclick="initialization.HandleMainLayoutClickEvent">
     @Body
 </div>
 
@@ -11,7 +11,7 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         // This initializes the theme for the components.
-        // Then you can use init.ToggleTheme() to toggle between light and dark modes.
-        if (firstRender) await init.InitializeTheme();
+        // Then you can use initialization.ToggleTheme() to toggle between light and dark modes.
+        if (firstRender) await initialization.InitializeTheme();
     }
 }
