@@ -23,6 +23,7 @@ jobs:
           - Bit.BlazorUI
           - MudBlazor
           - FluentUI.Blazor
+          - LumexUI.Blazor
           - SimpleUI.Blazor
           - MatBlazor
           - Blazorise
@@ -40,6 +41,13 @@ jobs:
 
       - name: Install the WebAssembly build tools
         run: dotnet workload install wasm-tools
+
+      - name: Build LumexUI's Tailwind CSS
+        if: matrix.sample == 'LumexUI.Blazor'
+        working-directory: LumexUI.Blazor.Benchmark/Client
+        run: |
+          dotnet build -c Release
+          npx --yes @tailwindcss/cli@4 -i Styles/app.css -o wwwroot/css/app.css --minify
 
       - name: Publish
         run: dotnet publish ${{ matrix.sample }}.Benchmark/Server -c Release -o publish

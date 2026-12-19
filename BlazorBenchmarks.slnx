@@ -1,0 +1,54 @@
+<Solution>
+  <Folder Name="/AntDesign.Benchmark/">
+    <Project Path="AntDesign.Benchmark/Client/AntDesign.Benchmark.Client.csproj" />
+    <Project Path="AntDesign.Benchmark/Server/AntDesign.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/Bit.BlazorUI.Benchmark/">
+    <Project Path="Bit.BlazorUI.Benchmark/Client/Bit.BlazorUI.Benchmark.Client.csproj" />
+    <Project Path="Bit.BlazorUI.Benchmark/Server/Bit.BlazorUI.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/Blazorise.Benchmark/">
+    <Project Path="Blazorise.Benchmark/Client/Blazorise.Benchmark.Client.csproj" />
+    <Project Path="Blazorise.Benchmark/Server/Blazorise.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/DevExpress.Blazor.Benchmark/">
+    <Project Path="DevExpress.Blazor.Benchmark/Client/DevExpress.Blazor.Benchmark.Client.csproj" />
+    <Project Path="DevExpress.Blazor.Benchmark/Server/DevExpress.Blazor.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/FluentUI.Blazor.Benchmark/">
+    <Project Path="FluentUI.Blazor.Benchmark/Client/FluentUI.Blazor.Benchmark.Client.csproj" />
+    <Project Path="FluentUI.Blazor.Benchmark/Server/FluentUI.Blazor.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/LumexUI.Blazor.Benchmark/">
+    <Project Path="LumexUI.Blazor.Benchmark/Client/LumexUI.Blazor.Benchmark.Client.csproj" />
+    <Project Path="LumexUI.Blazor.Benchmark/Server/LumexUI.Blazor.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/MatBlazor.Benchmark/">
+    <Project Path="MatBlazor.Benchmark/Client/MatBlazor.Benchmark.Client.csproj" />
+    <Project Path="MatBlazor.Benchmark/Server/MatBlazor.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/MudBlazor.Benchmark/">
+    <Project Path="MudBlazor.Benchmark/Client/MudBlazor.Benchmark.Client.csproj" />
+    <Project Path="MudBlazor.Benchmark/Server/MudBlazor.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/Pure.Blazor.Benchmark/">
+    <Project Path="Pure.Blazor.Benchmark/Client/Pure.Blazor.Benchmark.Client.csproj" />
+    <Project Path="Pure.Blazor.Benchmark/Server/Pure.Blazor.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/Radzen.Blazor.Benchmark/">
+    <Project Path="Radzen.Blazor.Benchmark/Client/Radzen.Blazor.Benchmark.Client.csproj" />
+    <Project Path="Radzen.Blazor.Benchmark/Server/Radzen.Blazor.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/SimpleUI.Blazor.Benchmark/">
+    <Project Path="SimpleUI.Blazor.Benchmark/Client/SimpleUI.Blazor.Benchmark.Client.csproj" />
+    <Project Path="SimpleUI.Blazor.Benchmark/Server/SimpleUI.Blazor.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/Syncfusion.Blazor.Benchmark/">
+    <Project Path="Syncfusion.Blazor.Benchmark/Client/Syncfusion.Blazor.Benchmark.Client.csproj" />
+    <Project Path="Syncfusion.Blazor.Benchmark/Server/Syncfusion.Blazor.Benchmark.Server.csproj" />
+  </Folder>
+  <Folder Name="/Telerik.UI.Blazor.Benchmark/">
+    <Project Path="Telerik.UI.Blazor.Benchmark/Client/Telerik.UI.Blazor.Benchmark.Client.csproj" />
+    <Project Path="Telerik.UI.Blazor.Benchmark/Server/Telerik.UI.Blazor.Benchmark.Server.csproj" />
+  </Folder>
+</Solution>
