@@ -1,13 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <BitBlazorUITrimAssets>true</BitBlazorUITrimAssets>
+    <BitBlazorUITrimIcons>true</BitBlazorUITrimIcons>
+    <BitBlazorUILazyScripts>true</BitBlazorUILazyScripts>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>

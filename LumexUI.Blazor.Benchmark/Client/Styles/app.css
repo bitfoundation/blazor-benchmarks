@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "../bin/lumexui/theme";
+
+@source "../bin/lumexui/*.cs";
