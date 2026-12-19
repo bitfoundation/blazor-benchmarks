@@ -1,8 +1,8 @@
 ﻿@page "/"
 
 <div class="container">
-    <FluentButton OnClick="IncreaseCounter" Appearance="@Appearance.Accent">@($"Counter: {counter}")</FluentButton>
-    <FluentDatePicker />
+    <FluentButton OnClick="IncreaseCounter" Appearance="ButtonAppearance.Primary">@($"Counter: {counter}")</FluentButton>
+    <FluentDatePicker TValue="DateTime?" />
 
     <lable For="label-input">A Label for An Input</lable>
     <input type="text" name="label-input" id="label-input" />

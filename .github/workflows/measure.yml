@@ -1,0 +1,74 @@
+name: Measure
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    name: ${{ matrix.sample }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sample:
+          - Pure.Blazor
+          - Bit.BlazorUI
+          - MudBlazor
+          - FluentUI.Blazor
+          - SimpleUI.Blazor
+          - MatBlazor
+          - Blazorise
+          - AntDesign
+          - Syncfusion.Blazor
+          - Telerik.UI.Blazor
+          - Radzen.Blazor
+          - DevExpress.Blazor
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Install the WebAssembly build tools
+        run: dotnet workload install wasm-tools
+
+      - name: Publish
+        run: dotnet publish ${{ matrix.sample }}.Benchmark/Server -c Release -o publish
+
+      - name: Measure
+        run: |
+          dotnet dev-certs https
+          (cd publish && dotnet ${{ matrix.sample }}.Benchmark.Server.dll --urls https://localhost:5001 &)
+          curl -ksf --retry 30 --retry-delay 1 --retry-all-errors -o /dev/null https://localhost:5001
+          npm install --no-save playwright-core@1
+          node .github/scripts/measure.mjs https://localhost:5001 ${{ matrix.sample }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.sample }}
+          path: results/
+
+  report:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: results
+          merge-multiple: true
+
+      - name: Report
+        run: node .github/scripts/report.mjs results >> "$GITHUB_STEP_SUMMARY"
