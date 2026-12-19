@@ -5,6 +5,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BitBlazorUITrimAssets>true</BitBlazorUITrimAssets>
+    <BitBlazorUITrimIcons>true</BitBlazorUITrimIcons>
+    <BitBlazorUILazyScripts>true</BitBlazorUILazyScripts>
   </PropertyGroup>
 
   <ItemGroup>

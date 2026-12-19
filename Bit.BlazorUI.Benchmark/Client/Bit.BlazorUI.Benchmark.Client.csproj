@@ -6,10 +6,13 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<InvariantTimezone>true</InvariantTimezone>
 		<InvariantGlobalization>true</InvariantGlobalization>
+		<BitBlazorUILazyScripts>true</BitBlazorUILazyScripts>
+		<BitMinifyAggressive>true</BitMinifyAggressive>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Bit.BlazorUI" Version="11.1.0" />
+		<PackageReference Include="Bit.Minifier" Version="11.1.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" PrivateAssets="all" />
 	</ItemGroup>
