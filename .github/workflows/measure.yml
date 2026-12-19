@@ -47,7 +47,8 @@ jobs:
         working-directory: LumexUI.Blazor.Benchmark/Client
         run: |
           dotnet build -c Release
-          npx --yes @tailwindcss/cli@4 -i Styles/app.css -o wwwroot/css/app.css --minify
+          npm install --no-save tailwindcss@4 @tailwindcss/cli@4
+          npx @tailwindcss/cli -i Styles/app.css -o wwwroot/css/app.css --minify
 
       - name: Publish
         run: dotnet publish ${{ matrix.sample }}.Benchmark/Server -c Release -o publish
